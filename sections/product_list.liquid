@@ -1,0 +1,143 @@
+<section class="section-shell section-shell--tight">
+  <div class="page-width">
+    {% if section.settings.eyebrow != blank or section.settings.title != blank or section.settings.text != blank %}
+      <div class="section-header">
+        {% if section.settings.eyebrow != blank %}
+          <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+        {% if section.settings.title != blank %}
+          <h2 class="section-title">{{ section.settings.title }}</h2>
+        {% endif %}
+        {% if section.settings.text != blank %}
+          <p class="section-subtitle">{{ section.settings.text }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {%- liquid
+      assign source = section.settings.source
+      assign selected_collection = section.settings.selected_collection
+    -%}
+
+    {% if source == 'manual_products' %}
+      {% assign has_manual_products = false %}
+      <div class="product-grid">
+        {% for block in section.blocks limit: section.settings.products_per_page %}
+          {% if block.settings.product != blank %}
+            {% assign has_manual_products = true %}
+            <div {{ block.shopify_attributes }}>
+              {% render 'card-product', product: block.settings.product, badge_label: section.settings.badge_label %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      {% unless has_manual_products %}
+        <div class="empty-state card">
+          <h2 class="section-title" style="font-size: 2rem;">Add products to this section</h2>
+          <p class="section-subtitle">In the theme editor, open Product list, click Add block, and choose the products you want to show.</p>
+        </div>
+      {% endunless %}
+    {% elsif source == 'selected_collection' and selected_collection != blank and selected_collection.products_count > 0 %}
+      <div class="product-grid">
+        {% for product in selected_collection.products limit: section.settings.products_per_page %}
+          {% render 'card-product', product: product, badge_label: section.settings.badge_label %}
+        {% endfor %}
+      </div>
+    {% elsif collection != blank and collection.products_count > 0 %}
+      <div class="product-grid">
+        {% for product in collection.products limit: section.settings.products_per_page %}
+          {% render 'card-product', product: product, badge_label: section.settings.badge_label %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state card">
+        <h2 class="section-title" style="font-size: 2rem;">No products selected</h2>
+        <p class="section-subtitle">Choose a source collection or switch to manual products and add product blocks in the theme editor.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product list",
+  "settings": [
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Product source",
+      "default": "manual_products",
+      "options": [
+        {
+          "value": "manual_products",
+          "label": "Manual products"
+        },
+        {
+          "value": "current_collection",
+          "label": "Current collection"
+        },
+        {
+          "value": "selected_collection",
+          "label": "Selected collection"
+        }
+      ]
+    },
+    {
+      "type": "collection",
+      "id": "selected_collection",
+      "label": "Selected collection"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Product list"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "badge_label",
+      "label": "Product badge label",
+      "info": "Optional. Leave blank to use each product's type or custom badge metafield."
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 12
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [
+    {
+      "name": "Product list"
+    }
+  ]
+}
+{% endschema %}

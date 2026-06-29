@@ -1,0 +1,84 @@
+{% render 'product-list-isolated' %}
+
+{% schema %}
+{
+  "name": "Blind box products",
+  "settings": [
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Product source",
+      "default": "current_collection",
+      "options": [
+        {
+          "value": "manual_products",
+          "label": "Manual products"
+        },
+        {
+          "value": "current_collection",
+          "label": "Current collection"
+        },
+        {
+          "value": "selected_collection",
+          "label": "Selected collection"
+        }
+      ]
+    },
+    {
+      "type": "collection",
+      "id": "selected_collection",
+      "label": "Selected collection"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Product list"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "badge_label",
+      "label": "Product badge label",
+      "info": "Optional. Leave blank to use each product's type or custom badge metafield."
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 12
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [
+    {
+      "name": "Blind box products"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "gift_occasions_main": {
+      "type": "main-gift-occasions",
+      "blocks": {
+        "birthday": {
+          "type": "occasion",
+          "settings": {
+            "title": "Birthday",
+            "text": "Bright bouquets and small keepsakes for cheerful celebrations.",
+            "link": "/collections/birthday"
+          }
+        },
+        "graduation": {
+          "type": "occasion",
+          "settings": {
+            "title": "Graduation",
+            "text": "Photo-ready crochet florals that last beyond the ceremony.",
+            "link": "/collections/graduation"
+          }
+        },
+        "wedding": {
+          "type": "occasion",
+          "settings": {
+            "title": "Wedding",
+            "text": "Keepsake bouquets and accessories for proposals, favors, and bridal details.",
+            "link": "/collections/wedding"
+          }
+        },
+        "mothers_day": {
+          "type": "occasion",
+          "settings": {
+            "title": "Mother's Day",
+            "text": "Soft floral gifts with a message that lasts.",
+            "link": "/collections/mothers-day"
+          }
+        },
+        "christmas": {
+          "type": "occasion",
+          "settings": {
+            "title": "Christmas",
+            "text": "Seasonal color palettes, blind boxes, and ornaments for winter gifting.",
+            "link": "/collections/christmas"
+          }
+        },
+        "spring": {
+          "type": "occasion",
+          "settings": {
+            "title": "Spring Garden",
+            "text": "Fresh color stories for new seasons, birthdays, and everyday gifts.",
+            "link": "/collections/spring-garden"
+          }
+        }
+      },
+      "block_order": ["birthday", "graduation", "wedding", "mothers_day", "christmas", "spring"],
+      "settings": {
+        "eyebrow": "Gift Occasions",
+        "title": "Choose a collection by the moment you're celebrating",
+        "text": "This page should link to manual occasion collections like Birthday and Wedding. It is not meant to be a product collection itself."
+      }
+    }
+  },
+  "order": ["gift_occasions_main"]
+}

@@ -1,0 +1,68 @@
+{%- liquid
+  assign video_url = section.settings.video_url
+-%}
+<section class="section-shell">
+  <div class="page-width">
+    {% if section.settings.eyebrow != blank or section.settings.title != blank or section.settings.text != blank %}
+      <div class="section-header">
+        {% if section.settings.eyebrow != blank %}
+          <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+        {% if section.settings.title != blank %}
+          <h2 class="section-title">{{ section.settings.title }}</h2>
+        {% endif %}
+        {% if section.settings.text != blank %}
+          <p class="section-subtitle">{{ section.settings.text }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="video-card">
+      <div class="video-card__frame">
+        {% if video_url != blank and video_url.type == 'youtube' %}
+          <iframe src="https://www.youtube.com/embed/{{ video_url.id }}?playsinline=1&rel=0" title="{{ section.settings.title | escape }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        {% elsif video_url != blank and video_url.type == 'vimeo' %}
+          <iframe src="https://player.vimeo.com/video/{{ video_url.id }}" title="{{ section.settings.title | escape }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        {% else %}
+          {{ 'image' | placeholder_svg_tag }}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Video",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Video"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Embed a product or brand video"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "Video URL",
+      "accept": ["youtube", "vimeo"]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video"
+    }
+  ]
+}
+{% endschema %}

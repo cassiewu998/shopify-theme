@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "details": {
+          "type": "detail",
+          "settings": {
+            "heading": "Handmade Details",
+            "content": "<p>Handmade with high-quality cotton yarn and assembled with care for a soft, enduring finish.</p>"
+          }
+        },
+        "materials": {
+          "type": "detail",
+          "settings": {
+            "heading": "Materials & Size",
+            "content": "<p>Add your flower dimensions, yarn details, and bouquet measurements here for shoppers who want specifics.</p>"
+          }
+        },
+        "shipping": {
+          "type": "detail",
+          "settings": {
+            "heading": "Shipping & Care",
+            "content": "<p>Made to order. Typical processing time is 2 to 5 days. Keep dry and reshape gently after unpacking if needed.</p>"
+          }
+        }
+      },
+      "block_order": ["details", "materials", "shipping"],
+      "settings": {
+        "eyebrow": "Forever blooms",
+        "gift_message_label": "Message for Gift Receiver",
+        "gift_message_placeholder": "Write a note for your loved one..."
+      }
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "eyebrow": "You may also like",
+        "title": "Pair this piece with more handmade blooms"
+      }
+    }
+  },
+  "order": ["main", "related"]
+}

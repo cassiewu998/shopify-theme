@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "show_404_card": false,
+        "title": "This bouquet wandered off",
+        "text": "The page you were looking for is unavailable. Try the homepage or browse the core collections."
+      }
+    }
+  },
+  "order": ["main"]
+}

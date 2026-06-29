@@ -1,0 +1,99 @@
+<section class="section-shell">
+  <div class="page-width">
+    <div class="contact-layout">
+      <div class="story-panel">
+        {% if section.settings.eyebrow != blank %}
+          <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+        <h1 class="section-title">{{ section.settings.title | default: page.title }}</h1>
+        {% if section.settings.text != blank %}
+          <p class="section-subtitle">{{ section.settings.text }}</p>
+        {% endif %}
+
+        {% form 'contact', class: 'grid', style: 'margin-top: 2rem;' %}
+          {% if form.posted_successfully? %}
+            <div class="pill">Thanks. Your message has been sent.</div>
+          {% endif %}
+          {{ form.errors | default_errors }}
+          <div class="grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <div>
+              <label for="ContactFormName">Name</label>
+              <input id="ContactFormName" class="field" type="text" name="contact[name]" value="{{ form.name }}">
+            </div>
+            <div>
+              <label for="ContactFormEmail">Email</label>
+              <input id="ContactFormEmail" class="field" type="email" name="contact[email]" value="{{ form.email }}" autocorrect="off" autocapitalize="off">
+            </div>
+          </div>
+          <div>
+            <label for="ContactFormMessage">Message</label>
+            <textarea id="ContactFormMessage" class="textarea-field" name="contact[body]">{{ form.body }}</textarea>
+          </div>
+          <div>
+            <button class="button" type="submit">Send Message</button>
+          </div>
+        {% endform %}
+      </div>
+
+      <aside class="contact-panel">
+        <h2 class="collection-card__title">Contact details</h2>
+        <div class="grid" style="margin-top: 1rem;">
+          <div>
+            <strong>Location</strong>
+            <div class="product-card__meta">{{ settings.store_location }}</div>
+          </div>
+          <div>
+            <strong>Email</strong>
+            <div class="product-card__meta"><a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></div>
+          </div>
+          <div>
+            <strong>{{ section.settings.social_label }}</strong>
+            <div class="product-card__meta">
+              {% render 'social-links', class: 'social-links--compact' %}
+              {% if section.settings.social_text != blank %}
+                <div class="contact-social-note">{{ section.settings.social_text }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main page contact",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Contact Us"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Let's help you plan a handmade forever gift"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "social_label",
+      "label": "Social label",
+      "default": "Social"
+    },
+    {
+      "type": "textarea",
+      "id": "social_text",
+      "label": "Social text",
+      "info": "Optional helper text shown below the social icons."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,82 @@
+{%- liquid
+  assign featured_product = section.settings.product
+-%}
+<section class="section-shell">
+  <div class="page-width">
+    <div class="featured-product-grid">
+      <div class="featured-product__media">
+        {% if featured_product != blank and featured_product.featured_media != blank %}
+          {{ featured_product.featured_media | image_url: width: 1200 | image_tag: widths: '480, 720, 960, 1200', alt: featured_product.title }}
+        {% else %}
+          {{ 'product-apparel-1' | placeholder_svg_tag }}
+        {% endif %}
+      </div>
+
+      <div class="featured-product__copy story-panel">
+        {% if section.settings.eyebrow != blank %}
+          <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+
+        {% if featured_product != blank %}
+          <h2 class="section-title">{{ section.settings.title | default: featured_product.title }}</h2>
+          <p class="section-subtitle">
+            {% if section.settings.text != blank %}
+              {{ section.settings.text }}
+            {% elsif featured_product.description != blank %}
+              {{ featured_product.description | strip_html | truncate: 180 }}
+            {% else %}
+              Highlight a single product with a larger visual, pricing, and a direct link to the product page.
+            {% endif %}
+          </p>
+          <div class="product-panel__price" style="margin-top: 1.25rem;">{{ featured_product.price | money }}</div>
+          <div class="hero__actions">
+            <a class="button" href="{{ featured_product.url }}">{{ section.settings.button_label | default: 'View product' }}</a>
+          </div>
+        {% else %}
+          <h2 class="section-title">{{ section.settings.title | default: 'Featured product' }}</h2>
+          <p class="section-subtitle">Choose a product in the section settings to populate this feature.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured product",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Featured product"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "View product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured product"
+    }
+  ]
+}
+{% endschema %}

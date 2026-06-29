@@ -1,0 +1,157 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-fleur",
+      "settings": {
+        "eyebrow": "Everlasting bouquets",
+        "title": "Handcraft Beauty, Timeless Love",
+        "text": "Handcrafted crochet bouquets that never fade. Build a bouquet, choose a surprise blind box, or find a giftable floral keepsake.",
+        "primary_button_label": "Build Your Bouquet",
+        "primary_button_link": "/collections/build-your-own-bouquet",
+        "secondary_button_label": "Explore Blind Box",
+        "secondary_button_link": "/collections/blind-box-bouquets",
+        "highlight_1": "Made to order",
+        "highlight_2": "Warm handmade gifting",
+        "highlight_3": "Forever blooms"
+      }
+    },
+    "featured_collections": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_1": {
+          "type": "collection",
+          "settings": {
+            "title": "Build Your Own Bouquet",
+            "text": "Choose individual crochet flowers and pair them with the packaging style that fits your gift.",
+            "link": "/collections/build-your-own-bouquet"
+          }
+        },
+        "collection_2": {
+          "type": "collection",
+          "settings": {
+            "title": "Blind Box Bouquets",
+            "text": "Pick a theme and receive a surprise arrangement with handmade detail in every stem.",
+            "link": "/collections/blind-box-bouquets"
+          }
+        },
+        "collection_3": {
+          "type": "collection",
+          "settings": {
+            "title": "Accessories",
+            "text": "Small crochet flower accents for hair, jewelry, decor, and gifting moments.",
+            "link": "/collections/accessories"
+          }
+        }
+      },
+      "block_order": ["collection_1", "collection_2", "collection_3"],
+      "settings": {
+        "eyebrow": "Shop the collections",
+        "title": "A storefront shaped around gifting, keepsakes, and handmade detail",
+        "text": "Each collection is designed to make choosing your flowers simple, warm, and memorable."
+      }
+    },
+    "how_it_works": {
+      "type": "how-it-works",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Pick your favorite flowers",
+            "text": "Browse individual stems, colors, and seasonal favorites to build the right floral mood."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Design your bouquet",
+            "text": "Select your packaging style and add a note for the gift receiver directly on the product page."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Send a forever gift",
+            "text": "Each bouquet is prepared with handmade care and arrives ready for a warm, lasting impression."
+          }
+        }
+      },
+      "block_order": ["step_1", "step_2", "step_3"],
+      "settings": {
+        "eyebrow": "How it works",
+        "title": "A simple path from single stem to meaningful gift"
+      }
+    },
+    "bestsellers": {
+      "type": "bestsellers",
+      "settings": {
+        "eyebrow": "Best sellers",
+        "title": "Customer favorites to anchor the first bouquet",
+        "text": "Feature your sunflower, tulip, graduation bouquet, and other proven best sellers here.",
+        "button_label": "Shop all flowers",
+        "button_link": "/collections/build-your-own-bouquet"
+      }
+    },
+    "story_preview": {
+      "type": "brand-story-preview",
+      "settings": {
+        "eyebrow": "Our story",
+        "title": "Born from crochet tradition and the belief that flowers should last forever",
+        "text": "Fleur Forever turns handmade craftsmanship into keepsake bouquets for birthdays, graduations, weddings, and everyday gestures of care.",
+        "button_label": "Our Story",
+        "button_link": "/pages/our-story"
+      }
+    },
+    "social_proof": {
+      "type": "social-proof",
+      "blocks": {
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The bouquet felt personal, polished, and warm. It looked beautiful in the gift photos.",
+            "author": "Customer story",
+            "meta": "Graduation gift"
+          }
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Every flower had detail and softness. It felt like a keepsake instead of a one-time bouquet.",
+            "author": "Customer story",
+            "meta": "Birthday surprise"
+          }
+        },
+        "testimonial_3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The blind box format made the unboxing feel special and the crochet work was lovely.",
+            "author": "Customer story",
+            "meta": "Mystery bouquet"
+          }
+        }
+      },
+      "block_order": ["testimonial_1", "testimonial_2", "testimonial_3"],
+      "settings": {
+        "eyebrow": "Social proof",
+        "title": "Designed for gift moments worth sharing",
+        "text": "Use this section for customer photography, social proof, and warm user-generated content once it is available."
+      }
+    },
+    "newsletter": {
+      "type": "newsletter-signup",
+      "settings": {
+        "eyebrow": "Stay in bloom",
+        "title": "Get first access to new bouquets, gifting drops, and seasonal blind boxes",
+        "text": "Build a lightweight email list now and replace this placeholder copy when your launch messaging is final."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured_collections",
+    "how_it_works",
+    "bestsellers",
+    "story_preview",
+    "social_proof",
+    "newsletter"
+  ]
+}

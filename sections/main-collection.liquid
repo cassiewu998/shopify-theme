@@ -1,0 +1,65 @@
+{%- liquid
+  assign hero_eyebrow = collection.title
+  assign hero_title = collection.title
+  assign hero_text = collection.description | strip_html
+  assign aside_title = 'Why shop this collection'
+  assign aside_text = 'Use the theme editor and collection descriptions to tailor this landing page as your product catalog grows.'
+
+  case collection.handle
+    when 'build-your-own-bouquet'
+      assign hero_eyebrow = 'Build Your Own Bouquet'
+      assign hero_title = 'Choose your stems, colors, and packaging for a bouquet that feels personal'
+      assign hero_text = 'Sell each flower individually so customers can combine tulips, sunflowers, lilies, daisies, roses, lavender, and carnations through normal cart flows.'
+      assign aside_title = 'Packaging options'
+      assign aside_text = 'Use the Packaging option on eligible products for Bouquet wrapping, Vase arrangement, or No wrapping.'
+    when 'blind-box-bouquets'
+      assign hero_eyebrow = 'Blind Box Bouquets'
+      assign hero_title = 'Mystery crochet bouquets with themed surprises and keepsake presentation'
+      assign hero_text = 'Position blind boxes as ready-to-gift mystery arrangements with 3 to 7 handmade flowers and unique wrapping.'
+      assign aside_title = 'How the surprise works'
+      assign aside_text = 'Keep product copy clear that every blind box is unique and the design is intentionally not revealed before purchase.'
+    when 'accessories'
+      assign hero_eyebrow = 'Accessories'
+      assign hero_title = 'Small crochet flower keepsakes for hair, jewelry, decor, and everyday styling'
+      assign hero_text = 'Use this collection for floral extras like brooches, clips, rings, crowns, charms, and baskets.'
+      assign aside_title = 'Merchandising note'
+      assign aside_text = 'Mix low-price impulse accessories with premium keepsake pieces to support gifting bundles and add-on purchases.'
+  endcase
+-%}
+
+<section class="section-shell">
+  <div class="page-width">
+    <div class="collection-hero">
+      <div class="collection-hero__content subtle-panel">
+        <div class="section-eyebrow">{{ hero_eyebrow }}</div>
+        <h1 class="section-title">{{ hero_title }}</h1>
+        {% if hero_text != blank %}
+          <p class="section-subtitle">{{ hero_text }}</p>
+        {% endif %}
+        {% if collection.description != blank and hero_text != collection.description %}
+          <div style="margin-top: 1rem; color: var(--color-muted);">
+            {{ collection.description }}
+          </div>
+        {% endif %}
+      </div>
+      <aside class="collection-hero__aside card">
+        <h2 class="collection-card__title">{{ aside_title }}</h2>
+        <p class="collection-card__text">{{ aside_text }}</p>
+        {% if collection.handle == 'build-your-own-bouquet' %}
+          <div class="grid" style="margin-top: 1.5rem;">
+            <span class="pill">Color option: Color</span>
+            <span class="pill">Packaging option: Packaging</span>
+            <span class="pill">Gift message saved per item</span>
+          </div>
+        {% endif %}
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main collection",
+  "settings": []
+}
+{% endschema %}

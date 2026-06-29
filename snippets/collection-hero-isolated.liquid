@@ -1,0 +1,45 @@
+{%- liquid
+  assign hero_eyebrow = section.settings.eyebrow | default: collection.title
+  assign hero_title = section.settings.title | default: collection.title
+  assign hero_text = section.settings.text | default: collection.description | strip_html
+  assign aside_title = section.settings.aside_title
+  assign aside_text = section.settings.aside_text
+-%}
+
+<section class="section-shell">
+  <div class="page-width">
+    <div class="collection-hero">
+      <div class="collection-hero__content subtle-panel">
+        {% if hero_eyebrow != blank %}
+          <div class="section-eyebrow">{{ hero_eyebrow }}</div>
+        {% endif %}
+        {% if hero_title != blank %}
+          <h1 class="section-title">{{ hero_title }}</h1>
+        {% endif %}
+        {% if hero_text != blank %}
+          <p class="section-subtitle">{{ hero_text }}</p>
+        {% endif %}
+        {% if section.settings.show_collection_description and collection.description != blank %}
+          <div style="margin-top: 1rem; color: var(--color-muted);">
+            {{ collection.description }}
+          </div>
+        {% endif %}
+      </div>
+      <aside class="collection-hero__aside card">
+        {% if aside_title != blank %}
+          <h2 class="collection-card__title">{{ aside_title }}</h2>
+        {% endif %}
+        {% if aside_text != blank %}
+          <p class="collection-card__text">{{ aside_text }}</p>
+        {% endif %}
+        {% if section.settings.show_build_options %}
+          <div class="grid" style="margin-top: 1.5rem;">
+            <span class="pill">Color option: Color</span>
+            <span class="pill">Packaging option: Packaging</span>
+            <span class="pill">Gift message saved per item</span>
+          </div>
+        {% endif %}
+      </aside>
+    </div>
+  </div>
+</section>

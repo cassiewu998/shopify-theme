@@ -1,0 +1,75 @@
+<section class="section-shell">
+  <div class="page-width">
+    <div class="banner-card">
+      <div class="banner-card__media">
+        {% if section.settings.image != blank %}
+          {{ section.settings.image | image_url: width: 1600 | image_tag: widths: '640, 960, 1200, 1600', alt: section.settings.title }}
+        {% else %}
+          {{ 'image' | placeholder_svg_tag }}
+        {% endif %}
+      </div>
+      <div class="banner-card__overlay">
+        {% if section.settings.eyebrow != blank %}
+          <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+        <h2 class="section-title">{{ section.settings.title }}</h2>
+        {% if section.settings.text != blank %}
+          <div class="section-subtitle" style="max-width: 36rem;">
+            {{ section.settings.text }}
+          </div>
+        {% endif %}
+        {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+          <div class="hero__actions">
+            <a class="button" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Image banner"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Lead with a large visual statement"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Use image banners for campaigns, seasonal gifting pushes, or collection launches.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image banner"
+    }
+  ]
+}
+{% endschema %}

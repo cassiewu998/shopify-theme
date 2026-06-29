@@ -1,0 +1,119 @@
+<section class="section-shell">
+  <div class="page-width section-stack">
+    {% if section.settings.eyebrow != blank or section.settings.title != blank or section.settings.text != blank %}
+      <div class="section-header">
+        {% if section.settings.eyebrow != blank %}
+          <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+        {% if section.settings.title != blank %}
+          <h2 class="section-title">{{ section.settings.title }}</h2>
+        {% endif %}
+        {% if section.settings.text != blank %}
+          <p class="section-subtitle">{{ section.settings.text }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% for block in section.blocks %}
+      <div class="multirow__row{% cycle '', ' multirow__row--reverse' %}" {{ block.shopify_attributes }}>
+        <div class="multirow__media">
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 1400 | image_tag: widths: '480, 720, 960, 1200, 1400', alt: block.settings.title }}
+          {% else %}
+            {{ 'image' | placeholder_svg_tag }}
+          {% endif %}
+        </div>
+        <div class="multirow__copy story-panel">
+          {% if block.settings.eyebrow != blank %}
+            <div class="section-eyebrow">{{ block.settings.eyebrow }}</div>
+          {% endif %}
+          <h3 class="section-title" style="font-size: clamp(1.85rem, 3vw, 2.75rem);">{{ block.settings.title }}</h3>
+          <div class="section-subtitle" style="max-width: none;">
+            {{ block.settings.text }}
+          </div>
+          {% if block.settings.button_label != blank and block.settings.button_link != blank %}
+            <div class="hero__actions">
+              <a class="button" href="{{ block.settings.button_link }}">{{ block.settings.button_label }}</a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Multirow",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Multirow"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Stack multiple image-and-text rows"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow",
+          "default": "Row"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Row title"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Add supporting content for this row.</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Multirow",
+      "blocks": [
+        { "type": "row" },
+        { "type": "row" }
+      ]
+    }
+  ]
+}
+{% endschema %}

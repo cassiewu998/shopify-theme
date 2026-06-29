@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page-story",
+      "settings": {
+        "eyebrow": "Our Story",
+        "founder_title": "A handmade floral studio built around keepsakes, warmth, and crochet tradition",
+        "founder_text": "<p>Use this section to tell the founder story, why crochet flowers matter, and how Fleur Forever began. You can replace every line here from the theme editor while page body content remains available below.</p>",
+        "mission_title": "Our mission",
+        "mission_text": "To create flowers that last forever."
+      }
+    }
+  },
+  "order": ["main"]
+}

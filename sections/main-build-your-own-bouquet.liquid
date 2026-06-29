@@ -1,0 +1,51 @@
+{% render 'collection-hero-isolated' %}
+
+{% schema %}
+{
+  "name": "Build bouquet hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Build Your Own Bouquet"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Choose your stems, colors, and packaging for a bouquet that feels personal"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Sell each flower individually so customers can combine tulips, sunflowers, lilies, daisies, roses, lavender, and carnations through normal cart flows."
+    },
+    {
+      "type": "text",
+      "id": "aside_title",
+      "label": "Aside title",
+      "default": "Packaging options"
+    },
+    {
+      "type": "textarea",
+      "id": "aside_text",
+      "label": "Aside text",
+      "default": "Use the Packaging option on eligible products for Bouquet wrapping, Vase arrangement, or No wrapping."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_build_options",
+      "label": "Show build options",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "label": "Show collection description",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

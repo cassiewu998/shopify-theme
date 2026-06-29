@@ -1,0 +1,125 @@
+<section class="section-shell">
+  <div class="page-width">
+    <div class="contact-layout"{% unless section.settings.show_contact_details %} style="grid-template-columns: 1fr;"{% endunless %}>
+      <div class="story-panel">
+        {% if section.settings.eyebrow != blank %}
+          <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+        <h2 class="section-title">{{ section.settings.title }}</h2>
+        {% if section.settings.text != blank %}
+          <p class="section-subtitle">{{ section.settings.text }}</p>
+        {% endif %}
+
+        {% form 'contact', class: 'grid', style: 'margin-top: 2rem;' %}
+          {% if form.posted_successfully? %}
+            <div class="pill">Thanks. Your message has been sent.</div>
+          {% endif %}
+          {{ form.errors | default_errors }}
+          <div class="grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <div>
+              <label for="ContactFormName-{{ section.id }}">Name</label>
+              <input id="ContactFormName-{{ section.id }}" class="field" type="text" name="contact[name]" value="{{ form.name }}">
+            </div>
+            <div>
+              <label for="ContactFormEmail-{{ section.id }}">Email</label>
+              <input id="ContactFormEmail-{{ section.id }}" class="field" type="email" name="contact[email]" value="{{ form.email }}" autocorrect="off" autocapitalize="off">
+            </div>
+          </div>
+          <div>
+            <label for="ContactFormMessage-{{ section.id }}">Message</label>
+            <textarea id="ContactFormMessage-{{ section.id }}" class="textarea-field" name="contact[body]">{{ form.body }}</textarea>
+          </div>
+          <div>
+            <button class="button" type="submit">{{ section.settings.button_label }}</button>
+          </div>
+        {% endform %}
+      </div>
+
+      {% if section.settings.show_contact_details %}
+        <aside class="contact-panel">
+          <h3 class="collection-card__title">{{ section.settings.details_heading }}</h3>
+          <div class="grid" style="margin-top: 1rem;">
+            <div>
+              <strong>Location</strong>
+              <div class="product-card__meta">{{ settings.store_location }}</div>
+            </div>
+            <div>
+              <strong>Email</strong>
+              <div class="product-card__meta"><a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></div>
+            </div>
+            <div>
+              <strong>{{ section.settings.social_label }}</strong>
+              <div class="product-card__meta">
+                {% render 'social-links', class: 'social-links--compact' %}
+                {% if section.settings.social_text != blank %}
+                  <div class="contact-social-note">{{ section.settings.social_text }}</div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </aside>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Contact form"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Start a conversation"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Use this form for order questions, custom requests, or collaboration inquiries."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Send message"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contact_details",
+      "label": "Show contact details",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "details_heading",
+      "label": "Details heading",
+      "default": "Contact details"
+    },
+    {
+      "type": "text",
+      "id": "social_label",
+      "label": "Social label",
+      "default": "Social"
+    },
+    {
+      "type": "textarea",
+      "id": "social_text",
+      "label": "Social text",
+      "info": "Optional helper text shown below the social icons."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact form"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,96 @@
+<section class="section-shell">
+  <div class="page-width">
+    <div class="section-header">
+      {% if section.settings.eyebrow != blank %}
+        <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+      {% endif %}
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+      {% if section.settings.text != blank %}
+        <p class="section-subtitle">{{ section.settings.text }}</p>
+      {% endif %}
+    </div>
+
+    <div class="testimonial-grid">
+      {% for block in section.blocks %}
+        <article class="testimonial-card" {{ block.shopify_attributes }}>
+          <div class="testimonial-card__content">
+            <div class="testimonial-card__stars">
+              {% for star in (1..5) %}
+                {% render 'icon-star' %}
+              {% endfor %}
+            </div>
+            <p class="testimonial-card__quote">&ldquo;{{ block.settings.quote }}&rdquo;</p>
+            <div class="testimonial-card__meta">
+              <strong>{{ block.settings.author }}</strong>
+              {% if block.settings.meta != blank %}
+                <div>{{ block.settings.meta }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Social proof",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Social proof"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Designed for gift moments worth sharing"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "The bouquet felt personal, polished, and warm."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Customer story"
+        },
+        {
+          "type": "text",
+          "id": "meta",
+          "label": "Meta",
+          "default": "Graduation gift"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Social proof",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
+    }
+  ]
+}
+{% endschema %}

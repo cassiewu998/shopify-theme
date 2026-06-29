@@ -1,0 +1,104 @@
+<section class="section-shell">
+  <div class="page-width">
+    {% if section.settings.eyebrow != blank or section.settings.title != blank or section.settings.text != blank %}
+      <div class="section-header">
+        {% if section.settings.eyebrow != blank %}
+          <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+        {% if section.settings.title != blank %}
+          <h2 class="section-title">{{ section.settings.title }}</h2>
+        {% endif %}
+        {% if section.settings.text != blank %}
+          <p class="section-subtitle">{{ section.settings.text }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="product-grid">
+      {% if section.settings.collection != blank and section.settings.collection.products_count > 0 %}
+        {% for product in section.settings.collection.products limit: section.settings.products_to_show %}
+          {% render 'card-product', product: product, badge_label: section.settings.badge_label %}
+        {% endfor %}
+      {% else %}
+        {% for index in (1..4) %}
+          <article class="product-card">
+            <div class="product-card__media">{{ 'product-apparel-' | append: index | placeholder_svg_tag }}</div>
+            <div class="product-card__content">
+              <div class="pill">Placeholder</div>
+              <h3 class="product-card__title">Featured product {{ index }}</h3>
+              <div class="product-card__meta">Choose a collection in the section settings to populate this grid.</div>
+              <div class="product-card__price">$00.00</div>
+            </div>
+          </article>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    {% if section.settings.button_label != blank %}
+      <div style="margin-top: 2rem;">
+        <a class="button button--secondary" href="{{ section.settings.button_link | default: section.settings.collection.url | default: routes.collections_url }}">{{ section.settings.button_label }}</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Featured collection"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Shop a curated collection"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "badge_label",
+      "label": "Product badge label",
+      "info": "Optional. Leave blank to use each product's type or custom badge metafield."
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "View collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection"
+    }
+  ]
+}
+{% endschema %}

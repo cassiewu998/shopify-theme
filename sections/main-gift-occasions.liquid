@@ -1,0 +1,87 @@
+<section class="section-shell">
+  <div class="page-width">
+    <div class="section-header">
+      {% if section.settings.eyebrow != blank %}
+        <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+      {% endif %}
+      <h1 class="section-title">{{ section.settings.title }}</h1>
+      {% if section.settings.text != blank %}
+        <p class="section-subtitle">{{ section.settings.text }}</p>
+      {% endif %}
+    </div>
+
+    <div class="occasion-grid">
+      {% for block in section.blocks %}
+        <article class="occasion-card" {{ block.shopify_attributes }}>
+          <a class="occasion-card__media" href="{{ block.settings.link | default: '#' }}">
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 960 | image_tag: widths: '320, 480, 640, 960', alt: block.settings.title }}
+            {% else %}
+              {{ 'image' | placeholder_svg_tag }}
+            {% endif %}
+          </a>
+          <div class="occasion-card__content">
+            <h2 class="occasion-card__title"><a href="{{ block.settings.link | default: '#' }}">{{ block.settings.title }}</a></h2>
+            <div class="occasion-card__text">{{ block.settings.text }}</div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main gift occasions",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Gift Occasions"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Choose a collection by the moment you're celebrating"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "occasion",
+      "name": "Occasion card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Birthday"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Describe this gifting occasion."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8
+}
+{% endschema %}

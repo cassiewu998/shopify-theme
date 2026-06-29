@@ -1,0 +1,21 @@
+{%- liquid
+  assign social_classes = 'social-links'
+  if class != blank
+    assign social_classes = social_classes | append: ' ' | append: class
+  endif
+
+  assign instagram_url = settings.instagram_url | default: 'https://instagram.com/yourbrand'
+  assign tiktok_url = settings.tiktok_url | default: 'https://www.tiktok.com/@yourbrand'
+  assign linkedin_url = settings.linkedin_url | default: 'https://www.linkedin.com/company/yourbrand'
+-%}
+<div class="{{ social_classes }}">
+  <a class="icon-button" href="{{ instagram_url }}" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer">
+    {% render 'icon-instagram' %}
+  </a>
+  <a class="icon-button" href="{{ tiktok_url }}" aria-label="TikTok" title="TikTok" target="_blank" rel="noopener noreferrer">
+    {% render 'icon-tiktok' %}
+  </a>
+  <a class="icon-button" href="{{ linkedin_url }}" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+    {% render 'icon-linkedin' %}
+  </a>
+</div>

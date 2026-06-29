@@ -1,0 +1,73 @@
+<section class="section-shell">
+  <div class="page-width">
+    <div class="section-header">
+      {% if section.settings.eyebrow != blank %}
+        <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+      {% endif %}
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+    </div>
+
+    <div class="steps-grid">
+      {% for block in section.blocks %}
+        <article class="step-card" {{ block.shopify_attributes }}>
+          <div class="step-card__content">
+            <div class="step-card__number">{{ forloop.index }}</div>
+            <h3 class="step-card__title">{{ block.settings.title }}</h3>
+            <div class="step-card__text">{{ block.settings.text }}</div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How it works",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "How it works"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "A simple path from single stem to meaningful gift"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Pick your favorite flowers"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Describe the step."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "How it works",
+      "blocks": [
+        { "type": "step" },
+        { "type": "step" },
+        { "type": "step" }
+      ]
+    }
+  ]
+}
+{% endschema %}

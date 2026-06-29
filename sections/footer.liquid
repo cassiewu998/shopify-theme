@@ -1,0 +1,150 @@
+{%- liquid
+  assign build_bouquet_url = routes.collections_url | append: '/build-your-own-bouquet'
+  assign blind_box_url = routes.collections_url | append: '/blind-box-bouquets'
+  assign accessories_url = routes.collections_url | append: '/accessories'
+  assign gift_occasions_url = routes.root_url | append: 'pages/gift-occasions'
+  assign our_story_url = routes.root_url | append: 'pages/our-story'
+  assign contact_url = routes.root_url | append: 'pages/contact'
+  assign shipping_policy_url = routes.root_url | append: 'policies/shipping-policy'
+  assign refund_policy_url = routes.root_url | append: 'policies/refund-policy'
+
+  if collections['build-your-own-bouquet'] != blank
+    assign build_bouquet_url = collections['build-your-own-bouquet'].url
+  endif
+  if collections['blind-box-bouquets'] != blank
+    assign blind_box_url = collections['blind-box-bouquets'].url
+  endif
+  if collections['accessories'] != blank
+    assign accessories_url = collections['accessories'].url
+  endif
+  if pages['gift-occasions'] != blank
+    assign gift_occasions_url = pages['gift-occasions'].url
+  endif
+  if pages['our-story'] != blank
+    assign our_story_url = pages['our-story'].url
+  endif
+  if pages['contact'] != blank
+    assign contact_url = pages['contact'].url
+  endif
+  if shop.shipping_policy != blank
+    assign shipping_policy_url = shop.shipping_policy.url
+  endif
+  if shop.refund_policy != blank
+    assign refund_policy_url = shop.refund_policy.url
+  endif
+-%}
+<footer class="site-footer">
+  <div class="page-width">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="site-logo">
+          {% if settings.brand_logo != blank %}
+            {{ settings.brand_logo | image_url: width: 240 | image_tag: class: 'site-logo__image', widths: '96, 120, 180, 240', alt: shop.name }}
+          {% else %}
+            <img class="site-logo__image" src="{{ 'fleur-forever-logo.png' | asset_url }}" alt="{{ shop.name | default: 'Fleur Forever' | escape }}" width="2000" height="2000" loading="lazy">
+          {% endif %}
+          <span class="site-logo__text">
+            <span class="site-logo__brand">{{ shop.name | default: 'Fleur Forever' }}</span>
+            {% if settings.brand_tagline != blank %}
+              <span class="site-logo__tagline">{{ settings.brand_tagline }}</span>
+            {% endif %}
+          </span>
+        </div>
+        <p>{{ section.settings.brand_text }}</p>
+        {% render 'social-links' %}
+      </div>
+
+      <div class="footer-column">
+        <h3>{{ section.settings.shop_heading }}</h3>
+        {% if section.settings.shop_menu != blank %}
+          {% for link in section.settings.shop_menu.links %}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {% endfor %}
+        {% else %}
+          <a href="{{ build_bouquet_url }}">Build Your Own Bouquet</a>
+          <a href="{{ blind_box_url }}">Blind Box Bouquets</a>
+          <a href="{{ accessories_url }}">Accessories</a>
+        {% endif %}
+      </div>
+
+      <div class="footer-column">
+        <h3>{{ section.settings.company_heading }}</h3>
+        {% if section.settings.company_menu != blank %}
+          {% for link in section.settings.company_menu.links %}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {% endfor %}
+        {% else %}
+          <a href="{{ our_story_url }}">Our Story</a>
+          <a href="{{ contact_url }}">Contact Us</a>
+          <a href="{{ gift_occasions_url }}">Gift Occasions</a>
+        {% endif %}
+      </div>
+
+      <div class="footer-column">
+        <h3>{{ section.settings.support_heading }}</h3>
+        {% if section.settings.support_menu != blank %}
+          {% for link in section.settings.support_menu.links %}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {% endfor %}
+        {% else %}
+          <a href="{{ shipping_policy_url }}">Shipping Policy</a>
+          <a href="{{ refund_policy_url }}">Return Policy</a>
+          <a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a>
+          <span>{{ settings.store_location }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | default: 'Fleur Forever' }}.</span>
+      <span>Handmade crochet flowers with warm, keepsake gifting in mind.</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "brand_text",
+      "label": "Brand text",
+      "default": "Fleur Forever creates handmade crochet flowers, bouquets, blind boxes, and small floral keepsakes designed to last."
+    },
+    {
+      "type": "text",
+      "id": "shop_heading",
+      "label": "Shop heading",
+      "default": "Shop"
+    },
+    {
+      "type": "link_list",
+      "id": "shop_menu",
+      "label": "Shop menu"
+    },
+    {
+      "type": "text",
+      "id": "company_heading",
+      "label": "Company heading",
+      "default": "Company"
+    },
+    {
+      "type": "link_list",
+      "id": "company_menu",
+      "label": "Company menu"
+    },
+    {
+      "type": "text",
+      "id": "support_heading",
+      "label": "Support heading",
+      "default": "Support"
+    },
+    {
+      "type": "link_list",
+      "id": "support_menu",
+      "label": "Support menu"
+    }
+  ]
+}
+{% endschema %}

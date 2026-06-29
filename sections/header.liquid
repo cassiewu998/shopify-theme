@@ -1,0 +1,127 @@
+{%- liquid
+  assign brand_logo = settings.brand_logo
+  assign logo_alt = shop.name | default: 'Fleur Forever'
+  assign build_bouquet_url = routes.collections_url | append: '/build-your-own-bouquet'
+  assign blind_box_url = routes.collections_url | append: '/blind-box-bouquets'
+  assign accessories_url = routes.collections_url | append: '/accessories'
+  assign gift_occasions_url = routes.root_url | append: 'pages/gift-occasions'
+  assign our_story_url = routes.root_url | append: 'pages/our-story'
+  assign contact_url = routes.root_url | append: 'pages/contact'
+
+  if collections['build-your-own-bouquet'] != blank
+    assign build_bouquet_url = collections['build-your-own-bouquet'].url
+  endif
+  if collections['blind-box-bouquets'] != blank
+    assign blind_box_url = collections['blind-box-bouquets'].url
+  endif
+  if collections['accessories'] != blank
+    assign accessories_url = collections['accessories'].url
+  endif
+  if pages['gift-occasions'] != blank
+    assign gift_occasions_url = pages['gift-occasions'].url
+  endif
+  if pages['our-story'] != blank
+    assign our_story_url = pages['our-story'].url
+  endif
+  if pages['contact'] != blank
+    assign contact_url = pages['contact'].url
+  endif
+-%}
+<header class="site-header">
+  <div class="page-width">
+    <div class="site-header__inner">
+      <button class="icon-button mobile-nav-toggle" type="button" aria-label="Open menu" data-drawer-toggle>
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+      <a class="site-logo" href="{{ routes.root_url }}">
+        {% if brand_logo != blank %}
+          {{ brand_logo | image_url: width: 240 | image_tag: class: 'site-logo__image', widths: '96, 120, 180, 240', alt: logo_alt }}
+        {% else %}
+          <img class="site-logo__image" src="{{ 'fleur-forever-logo.png' | asset_url }}" alt="{{ logo_alt | escape }}" width="2000" height="2000" loading="lazy">
+        {% endif %}
+        <span class="site-logo__text">
+          <span class="site-logo__brand">{{ shop.name | default: 'Fleur Forever' }}</span>
+          {% if settings.brand_tagline != blank %}
+            <span class="site-logo__tagline">{{ settings.brand_tagline }}</span>
+          {% endif %}
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        {% if section.settings.menu != blank %}
+          {% for link in section.settings.menu.links %}
+            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          {% endfor %}
+        {% else %}
+          <a href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>Home</a>
+          <a href="{{ build_bouquet_url }}"{% if collection.handle == 'build-your-own-bouquet' %} aria-current="page"{% endif %}>Build Your Own Bouquet</a>
+          <a href="{{ blind_box_url }}"{% if collection.handle == 'blind-box-bouquets' %} aria-current="page"{% endif %}>Blind Box Bouquets</a>
+          <a href="{{ accessories_url }}"{% if collection.handle == 'accessories' %} aria-current="page"{% endif %}>Accessories</a>
+          <a href="{{ gift_occasions_url }}"{% if page.handle == 'gift-occasions' %} aria-current="page"{% endif %}>Gift Occasions</a>
+          <a href="{{ our_story_url }}"{% if page.handle == 'our-story' %} aria-current="page"{% endif %}>Our Story</a>
+          <a href="{{ contact_url }}"{% if page.handle == 'contact' %} aria-current="page"{% endif %}>Contact Us</a>
+        {% endif %}
+      </nav>
+
+      <div class="site-header__actions">
+        {% if section.settings.cta_label != blank and section.settings.cta_link != blank %}
+          <a class="button button--secondary" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
+        {% endif %}
+        <a class="icon-button" href="{{ routes.cart_url }}" aria-label="Cart">
+          {% render 'icon-cart' %}
+          {% if cart.item_count > 0 %}
+            <span class="cart-count">{{ cart.item_count }}</span>
+          {% endif %}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" data-mobile-drawer>
+    <div class="site-header__actions">
+      <strong>Menu</strong>
+      <button class="icon-button" type="button" aria-label="Close menu" data-drawer-close>&times;</button>
+    </div>
+    <nav class="mobile-drawer__nav" aria-label="Mobile">
+      {% if section.settings.menu != blank %}
+        {% for link in section.settings.menu.links %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      {% else %}
+        <a href="{{ routes.root_url }}">Home</a>
+        <a href="{{ build_bouquet_url }}">Build Your Own Bouquet</a>
+        <a href="{{ blind_box_url }}">Blind Box Bouquets</a>
+        <a href="{{ accessories_url }}">Accessories</a>
+        <a href="{{ gift_occasions_url }}">Gift Occasions</a>
+        <a href="{{ our_story_url }}">Our Story</a>
+        <a href="{{ contact_url }}">Contact Us</a>
+      {% endif %}
+      <a href="{{ routes.cart_url }}">Cart ({{ cart.item_count }})</a>
+    </nav>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label",
+      "default": "Best Sellers"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link"
+    }
+  ]
+}
+{% endschema %}

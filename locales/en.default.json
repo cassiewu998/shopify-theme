@@ -1,0 +1,24 @@
+{
+  "general": {
+    "newsletter": {
+      "label": "Email address",
+      "button": "Join the list",
+      "success": "Thanks for subscribing."
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "quantity": "Quantity"
+    }
+  },
+  "sections": {
+    "cart": {
+      "title": "Your cart",
+      "empty": "Your bouquet cart is currently empty.",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout"
+    }
+  }
+}

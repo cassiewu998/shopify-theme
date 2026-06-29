@@ -1,0 +1,50 @@
+{%- liquid
+  assign source_collection = product.collections.first
+  assign related_count = 0
+-%}
+{% if source_collection != blank %}
+  <section class="section-shell section-shell--tight">
+    <div class="page-width">
+      <div class="section-header">
+        {% if section.settings.eyebrow != blank %}
+          <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+        <h2 class="section-title">{{ section.settings.title }}</h2>
+      </div>
+      <div class="product-grid">
+        {% for related_product in source_collection.products %}
+          {% if related_product.id != product.id and related_count < 4 %}
+            {% render 'card-product', product: related_product, badge_label: section.settings.badge_label %}
+            {% assign related_count = related_count | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Related products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "You may also like"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Pair this piece with more handmade blooms"
+    },
+    {
+      "type": "text",
+      "id": "badge_label",
+      "label": "Product badge label",
+      "info": "Optional. Leave blank to use each product's type or custom badge metafield."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,120 @@
+<section class="section-shell hero">
+  <div class="page-width">
+    <div class="hero__panel">
+      <div class="hero__copy">
+        {% if section.settings.eyebrow != blank %}
+          <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+        <h1 class="section-title">{{ section.settings.title }}</h1>
+        {% if section.settings.text != blank %}
+          <p>{{ section.settings.text }}</p>
+        {% endif %}
+        <div class="hero__actions">
+          {% if section.settings.primary_button_label != blank and section.settings.primary_button_link != blank %}
+            <a class="button" href="{{ section.settings.primary_button_link }}">
+              {{ section.settings.primary_button_label }}
+              {% render 'icon-arrow' %}
+            </a>
+          {% endif %}
+          {% if section.settings.secondary_button_label != blank and section.settings.secondary_button_link != blank %}
+            <a class="button button--secondary" href="{{ section.settings.secondary_button_link }}">{{ section.settings.secondary_button_label }}</a>
+          {% endif %}
+        </div>
+        <div class="hero__highlights">
+          {% if section.settings.highlight_1 != blank %}<span class="pill">{{ section.settings.highlight_1 }}</span>{% endif %}
+          {% if section.settings.highlight_2 != blank %}<span class="pill">{{ section.settings.highlight_2 }}</span>{% endif %}
+          {% if section.settings.highlight_3 != blank %}<span class="pill">{{ section.settings.highlight_3 }}</span>{% endif %}
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        {% if section.settings.image != blank %}
+          {{ section.settings.image | image_url: width: 1400 | image_tag: widths: '480, 768, 960, 1200, 1400', alt: section.settings.title }}
+        {% else %}
+          <div class="hero__fallback">
+            <div class="hero__fallback-badge">
+              <img src="{{ 'fleur-forever-logo.png' | asset_url }}" alt="{{ shop.name | default: 'Fleur Forever' | escape }}" width="2000" height="2000" loading="lazy">
+            </div>
+            <div class="hero__orb" aria-hidden="true"></div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero fleur",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Everlasting bouquets"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Handcraft Beauty, Timeless Love"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Handcrafted crochet bouquets that never fade."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "primary_button_label",
+      "label": "Primary button label",
+      "default": "Build Your Bouquet"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Secondary button label",
+      "default": "Explore Blind Box"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "text",
+      "id": "highlight_1",
+      "label": "Highlight 1",
+      "default": "Made to order"
+    },
+    {
+      "type": "text",
+      "id": "highlight_2",
+      "label": "Highlight 2",
+      "default": "Warm handmade gifting"
+    },
+    {
+      "type": "text",
+      "id": "highlight_3",
+      "label": "Highlight 3",
+      "default": "Forever blooms"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero fleur"
+    }
+  ]
+}
+{% endschema %}

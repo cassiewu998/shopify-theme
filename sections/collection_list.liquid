@@ -1,0 +1,114 @@
+<section class="section-shell">
+  <div class="page-width">
+    {% if section.settings.eyebrow != blank or section.settings.title != blank or section.settings.text != blank %}
+      <div class="section-header">
+        {% if section.settings.eyebrow != blank %}
+          <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+        {% if section.settings.title != blank %}
+          <h2 class="section-title">{{ section.settings.title }}</h2>
+        {% endif %}
+        {% if section.settings.text != blank %}
+          <p class="section-subtitle">{{ section.settings.text }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="collection-cards">
+      {% for block in section.blocks %}
+        {%- liquid
+          assign listed_collection = block.settings.collection
+        -%}
+        <article class="collection-card" {{ block.shopify_attributes }}>
+          <a class="collection-card__media" href="{{ listed_collection.url | default: routes.collections_url }}">
+            {% if listed_collection != blank and listed_collection.featured_image != blank %}
+              {{ listed_collection.featured_image | image_url: width: 960 | image_tag: widths: '320, 480, 640, 960', alt: listed_collection.title }}
+            {% elsif block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 960 | image_tag: widths: '320, 480, 640, 960', alt: block.settings.title }}
+            {% else %}
+              {{ 'collection-apparel-1' | placeholder_svg_tag }}
+            {% endif %}
+          </a>
+          <div class="collection-card__content">
+            <h3 class="collection-card__title">
+              <a href="{{ listed_collection.url | default: routes.collections_url }}">{{ listed_collection.title | default: block.settings.title }}</a>
+            </h3>
+            <div class="collection-card__text">
+              {% if listed_collection != blank and listed_collection.description != blank %}
+                {{ listed_collection.description | strip_html | truncate: 110 }}
+              {% else %}
+                {{ block.settings.text }}
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Collection list"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Browse collections"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Fallback image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Fallback title",
+          "default": "Collection title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Fallback text",
+          "default": "Describe this collection."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Collection list",
+      "blocks": [
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

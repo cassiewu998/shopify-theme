@@ -1,0 +1,78 @@
+<section class="section-shell">
+  <div class="page-width">
+    <div class="newsletter-panel">
+      <div>
+        {% if section.settings.eyebrow != blank %}
+          <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+        <h2 class="section-title">{{ section.settings.title }}</h2>
+        {% if section.settings.text != blank %}
+          <p class="section-subtitle">{{ section.settings.text }}</p>
+        {% endif %}
+
+        {% form 'customer', class: 'newsletter-form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label class="sr-only" for="NewsletterEmail">{{ 'general.newsletter.label' | t }}</label>
+          <input
+            id="NewsletterEmail"
+            class="field"
+            type="email"
+            name="contact[email]"
+            value="{{ form.email }}"
+            placeholder="{{ 'general.newsletter.label' | t }}"
+            autocorrect="off"
+            autocapitalize="off"
+          >
+          <button class="button" type="submit">{{ 'general.newsletter.button' | t }}</button>
+          {% if form.posted_successfully? %}
+            <div>{{ 'general.newsletter.success' | t }}</div>
+          {% endif %}
+          {{ form.errors | default_errors }}
+        {% endform %}
+      </div>
+
+      <div class="newsletter-art">
+        {% if section.settings.image != blank %}
+          {{ section.settings.image | image_url: width: 1200 | image_tag: class: 'newsletter-art__media', widths: '480, 768, 960, 1200', alt: section.settings.title }}
+        {% else %}
+          {{ 'image' | placeholder_svg_tag }}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Email signup",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Stay in bloom"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Get first access to new bouquets, gifting drops, and seasonal blind boxes"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Email signup"
+    }
+  ]
+}
+{% endschema %}

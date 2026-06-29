@@ -1,0 +1,45 @@
+{% if section.settings.show_announcement and section.settings.text != blank %}
+  <div class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="page-width">
+      {% if section.settings.link != blank %}
+        <a href="{{ section.settings.link }}">
+          {{ section.settings.text }}
+          {% if section.settings.link_label != blank %} &middot; {{ section.settings.link_label }}{% endif %}
+        </a>
+      {% else %}
+        {{ section.settings.text }}
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Handmade crochet flowers for gifting moments that last."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Shop best sellers"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ]
+}
+{% endschema %}

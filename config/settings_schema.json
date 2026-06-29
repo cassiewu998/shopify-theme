@@ -1,0 +1,147 @@
+[
+  {
+    "name": "Fleur Forever Theme",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Warm, handcrafted Shopify theme for crochet bouquets, blind boxes, and giftable floral accessories."
+      }
+    ]
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "brand_logo",
+        "label": "Brand logo"
+      },
+      {
+        "type": "image_picker",
+        "id": "social_share_image",
+        "label": "Social share image"
+      },
+      {
+        "type": "text",
+        "id": "brand_tagline",
+        "label": "Brand tagline",
+        "default": "Handmade Crochet Flowers"
+      },
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "Contact email",
+        "default": "info@fleurforever.com"
+      },
+      {
+        "type": "text",
+        "id": "store_location",
+        "label": "Store location",
+        "default": "Cleveland Heights, Ohio"
+      },
+      {
+        "type": "url",
+        "id": "instagram_url",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "tiktok_url",
+        "label": "TikTok URL"
+      },
+      {
+        "type": "url",
+        "id": "linkedin_url",
+        "label": "LinkedIn URL"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "select",
+        "id": "heading_font_style",
+        "label": "Heading style",
+        "default": "signature",
+        "options": [
+          { "value": "signature", "label": "Signature serif" },
+          { "value": "classic", "label": "Classic serif" },
+          { "value": "romantic", "label": "Romantic serif" }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "body_font_style",
+        "label": "Body style",
+        "default": "modern",
+        "options": [
+          { "value": "modern", "label": "Modern sans" },
+          { "value": "refined", "label": "Refined sans" },
+          { "value": "soft", "label": "Soft sans" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background",
+        "default": "#FFFDF7"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Surface",
+        "default": "#FFF6D6"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Primary accent",
+        "default": "#F7C948"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_soft",
+        "label": "Soft accent",
+        "default": "#FFE49A"
+      },
+      {
+        "type": "color",
+        "id": "color_leaf",
+        "label": "Leaf accent",
+        "default": "#6FAE7C"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Text",
+        "default": "#211D1A"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Muted text",
+        "default": "#6F665D"
+      }
+    ]
+  },
+  {
+    "name": "Style",
+    "settings": [
+      {
+        "type": "range",
+        "id": "border_radius",
+        "label": "Corner roundness",
+        "min": 8,
+        "max": 32,
+        "step": 2,
+        "default": 20
+      }
+    ]
+  }
+]

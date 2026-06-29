@@ -1,0 +1,88 @@
+<section class="section-shell">
+  <div class="page-width">
+    <div class="collapsible-panel story-panel">
+      {% if section.settings.eyebrow != blank %}
+        <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+      {% endif %}
+      {% if section.settings.title != blank %}
+        <h2 class="section-title">{{ section.settings.title }}</h2>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <div class="section-subtitle" style="max-width: none;">
+          {{ section.settings.text }}
+        </div>
+      {% endif %}
+
+      <div class="product-accordion" style="margin-top: 1.5rem;">
+        {% for block in section.blocks %}
+          <div class="product-accordion__item{% if forloop.first %} is-open{% endif %}" {{ block.shopify_attributes }}>
+            <button class="product-accordion__toggle" type="button" data-accordion-toggle aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">
+              <span>{{ block.settings.heading }}</span>
+              {% render 'icon-arrow' %}
+            </button>
+            <div class="product-accordion__content">
+              {{ block.settings.content }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collapsible content",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Collapsible content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Organize longer content into expandable rows"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Use accordion rows for FAQs, care instructions, shipping details, or store policies.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Accordion heading"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Add expandable content here.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Collapsible content",
+      "blocks": [
+        { "type": "row" },
+        { "type": "row" },
+        { "type": "row" }
+      ]
+    }
+  ]
+}
+{% endschema %}

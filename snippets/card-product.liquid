@@ -1,0 +1,36 @@
+{%- liquid
+  assign featured_media = product.featured_media
+  assign custom_badge = product.metafields.custom.card_badge
+  assign resolved_badge = custom_badge.value | default: custom_badge | default: badge_label | default: product.type
+-%}
+<article class="product-card">
+  <a href="{{ product.url }}" class="product-card__media" aria-label="{{ product.title | escape }}">
+    {% if featured_media %}
+      {{ featured_media | image_url: width: 800 | image_tag: loading: 'lazy', widths: '320, 480, 640, 800', alt: featured_media.alt | escape }}
+    {% else %}
+      {{ 'product-apparel-1' | placeholder_svg_tag }}
+    {% endif %}
+  </a>
+  <div class="product-card__content">
+    {% if resolved_badge != blank %}
+      <div class="pill">{{ resolved_badge }}</div>
+    {% endif %}
+    <h3 class="product-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    <div class="product-card__meta">
+      {% if product.description != blank %}
+        {{ product.description | strip_html | truncate: 92 }}
+      {% else %}
+        Handmade with care and ready to become part of an everlasting bouquet.
+      {% endif %}
+    </div>
+    <div class="product-card__price">
+      {% if product.compare_at_price > product.price %}
+        <span class="sr-only">Sale price</span>{{ product.price | money }}
+        <span class="sr-only">Regular price</span>
+        <s>{{ product.compare_at_price | money }}</s>
+      {% else %}
+        {{ product.price | money }}
+      {% endif %}
+    </div>
+  </div>
+</article>

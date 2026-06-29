@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page-contact",
+      "settings": {
+        "eyebrow": "Contact Us",
+        "title": "Let's help you plan a handmade forever gift",
+        "text": "Use the form below for order questions, custom gifting notes, local pickup inquiries, or collaboration requests."
+      }
+    }
+  },
+  "order": ["main"]
+}

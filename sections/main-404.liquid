@@ -1,0 +1,50 @@
+{% if section.settings.show_404_card %}
+  {%- liquid
+    assign build_bouquet_url = routes.collections_url | append: '/build-your-own-bouquet'
+    if collections['build-your-own-bouquet'] != blank
+      assign build_bouquet_url = collections['build-your-own-bouquet'].url
+    endif
+  -%}
+
+  <section class="section-shell">
+    <div class="page-width">
+      <div class="empty-state card">
+        <div class="section-eyebrow">404</div>
+        <h1 class="section-title">{{ section.settings.title }}</h1>
+        {% if section.settings.text != blank %}
+          <p class="section-subtitle">{{ section.settings.text }}</p>
+        {% endif %}
+        <div class="button-row">
+          <a class="button button--primary" href="{{ routes.root_url }}">Back to home</a>
+          <a class="button button--secondary" href="{{ build_bouquet_url }}">Browse bouquets</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Main 404",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_404_card",
+      "label": "Show 404 card",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "This bouquet wandered off"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "The page you were looking for is unavailable. Try the homepage or browse the core collections."
+    }
+  ]
+}
+{% endschema %}

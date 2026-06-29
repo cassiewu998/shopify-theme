@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "build_bouquet_main": {
+      "type": "main-build-your-own-bouquet",
+      "settings": {}
+    },
+    "build_bouquet_products": {
+      "type": "product-list-build-your-own-bouquet",
+      "settings": {
+        "source": "current_collection",
+        "title": "Product list",
+        "products_per_page": 12
+      }
+    }
+  },
+  "order": ["build_bouquet_main", "build_bouquet_products"]
+}

@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "blind_box_main": {
+      "type": "main-blind-box-bouquets",
+      "settings": {}
+    },
+    "blind_box_products": {
+      "type": "product-list-blind-box-bouquets",
+      "settings": {
+        "source": "current_collection",
+        "title": "Product list",
+        "products_per_page": 12
+      }
+    }
+  },
+  "order": ["blind_box_main", "blind_box_products"]
+}

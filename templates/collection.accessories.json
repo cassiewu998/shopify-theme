@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "accessories_main": {
+      "type": "main-accessories",
+      "settings": {}
+    },
+    "accessories_products": {
+      "type": "product-list-accessories",
+      "settings": {
+        "source": "current_collection",
+        "title": "Product list",
+        "products_per_page": 12
+      }
+    }
+  },
+  "order": ["accessories_main", "accessories_products"]
+}

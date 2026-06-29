@@ -1,0 +1,79 @@
+<section class="section-shell">
+  <div class="page-width">
+    <div class="story-layout">
+      <div class="story-panel">
+        {% if section.settings.eyebrow != blank %}
+          <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+        <h1 class="section-title">{{ page.title | default: 'Our Story' }}</h1>
+        <p class="section-subtitle">{{ section.settings.founder_title }}</p>
+        <div style="margin-top: 1rem; color: var(--color-muted);">
+          {{ section.settings.founder_text }}
+        </div>
+        {% if page.content != blank %}
+          <div style="margin-top: 1.5rem;">
+            {{ page.content }}
+          </div>
+        {% endif %}
+      </div>
+
+      <aside class="contact-panel">
+        {% if section.settings.image != blank %}
+          <div class="story-preview__image" style="min-height: 18rem; margin-bottom: 1.5rem;">
+            {{ section.settings.image | image_url: width: 960 | image_tag: widths: '480, 720, 960', alt: page.title }}
+          </div>
+        {% endif %}
+        <div class="story-callout">
+          <div class="section-eyebrow">{{ section.settings.mission_title }}</div>
+          <h2 class="collection-card__title">{{ section.settings.mission_text }}</h2>
+        </div>
+        <div style="margin-top: 1.5rem; color: var(--color-muted);">
+          Add studio images or behind-the-scenes photos here once available. The structure is already ready for richer storytelling.
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main page story",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Our Story"
+    },
+    {
+      "type": "text",
+      "id": "founder_title",
+      "label": "Founder title",
+      "default": "A handmade floral studio built around keepsakes, warmth, and crochet tradition"
+    },
+    {
+      "type": "richtext",
+      "id": "founder_text",
+      "label": "Founder text",
+      "default": "<p>Use this section to explain how Fleur Forever began and why crochet flowers became the medium.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Story image"
+    },
+    {
+      "type": "text",
+      "id": "mission_title",
+      "label": "Mission title",
+      "default": "Our mission"
+    },
+    {
+      "type": "text",
+      "id": "mission_text",
+      "label": "Mission text",
+      "default": "To create flowers that last forever."
+    }
+  ]
+}
+{% endschema %}

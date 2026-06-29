@@ -1,0 +1,117 @@
+<section class="section-shell">
+  <div class="page-width">
+    <div class="section-header">
+      {% if section.settings.eyebrow != blank %}
+        <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+      {% endif %}
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+      {% if section.settings.text != blank %}
+        <p class="section-subtitle">{{ section.settings.text }}</p>
+      {% endif %}
+    </div>
+
+    <div class="collection-cards">
+      {% for block in section.blocks %}
+        {%- liquid
+          assign chosen_collection = block.settings.collection
+          assign title = block.settings.title
+          assign text = block.settings.text
+          assign link = block.settings.link
+          assign image = block.settings.image
+          if chosen_collection != blank
+            assign title = chosen_collection.title
+            assign text = chosen_collection.description | strip_html | truncate: 110
+            assign link = chosen_collection.url
+            assign image = chosen_collection.featured_image
+          endif
+        -%}
+        <article class="collection-card" {{ block.shopify_attributes }}>
+          <a class="collection-card__media" href="{{ link | default: '#' }}">
+            {% if image != blank %}
+              {{ image | image_url: width: 960 | image_tag: widths: '320, 480, 640, 960', alt: title }}
+            {% else %}
+              {{ 'collection-apparel-1' | placeholder_svg_tag }}
+            {% endif %}
+          </a>
+          <div class="collection-card__content">
+            <h3 class="collection-card__title"><a href="{{ link | default: '#' }}">{{ title }}</a></h3>
+            {% if text != blank %}
+              <div class="collection-card__text">{{ text }}</div>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Shop the collections"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "A storefront shaped around gifting and handmade detail"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Fallback image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Fallback title",
+          "default": "Collection title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Fallback text",
+          "default": "Describe the collection."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Fallback link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Featured collections",
+      "blocks": [
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

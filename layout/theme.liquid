@@ -1,0 +1,55 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link rel="icon" type="image/png" href="{{ 'fleur-forever-logo.png' | asset_url }}">
+    {% render 'meta-tags' %}
+    {{ content_for_header }}
+    <style>
+      :root {
+        --color-background: {{ settings.color_background }};
+        --color-surface: {{ settings.color_surface }};
+        --color-accent: {{ settings.color_accent }};
+        --color-accent-soft: {{ settings.color_accent_soft }};
+        --color-leaf: {{ settings.color_leaf }};
+        --color-ink: {{ settings.color_ink }};
+        --color-muted: {{ settings.color_muted }};
+        --color-border: rgba(36, 30, 24, 0.12);
+        --shadow-soft: 0 24px 50px rgba(108, 79, 32, 0.12);
+        --radius-base: {{ settings.border_radius }}px;
+        --header-height: 5rem;
+        {% case settings.heading_font_style %}
+          {% when 'classic' %}
+            --font-heading: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+          {% when 'romantic' %}
+            --font-heading: "Baskerville", "Times New Roman", serif;
+          {% else %}
+            --font-heading: "Cormorant Garamond", "Times New Roman", serif;
+        {% endcase %}
+        {% case settings.body_font_style %}
+          {% when 'refined' %}
+            --font-body: "Avenir Next", "Segoe UI", sans-serif;
+          {% when 'soft' %}
+            --font-body: "Trebuchet MS", "Helvetica Neue", sans-serif;
+          {% else %}
+            --font-body: "Gill Sans", "Avenir Next", sans-serif;
+        {% endcase %}
+      }
+    </style>
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+  </head>
+  <body class="template-{{ template.name | handle }}{% if request.page_type == 'product' %} template-product{% endif %}">
+    <a class="skip-link" href="#MainContent">Skip to content</a>
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+    <main id="MainContent" class="site-main" role="main">
+      {{ content_for_layout }}
+    </main>
+    {% section 'footer' %}
+  </body>
+</html>
